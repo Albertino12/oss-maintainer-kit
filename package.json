@@ -1,0 +1,47 @@
+{
+  "name": "oss-maintainer-kit",
+  "version": "0.1.0",
+  "description": "A small CLI that helps open-source maintainers audit, bootstrap, and release healthier repositories.",
+  "type": "module",
+  "bin": {
+    "omk": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "release": "npm run ci && node dist/index.js release-notes",
+    "ci": "npm run typecheck && npm test && npm run build"
+  },
+  "keywords": [
+    "open-source",
+    "maintainers",
+    "github",
+    "release-notes",
+    "codex",
+    "cli"
+  ],
+  "author": "Albertino12",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Albertino12/oss-maintainer-kit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Albertino12/oss-maintainer-kit/issues"
+  },
+  "homepage": "https://github.com/Albertino12/oss-maintainer-kit#readme",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}
